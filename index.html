@@ -27,7 +27,7 @@
     --r:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:100px}
   body{
     font-family:"Hanken Grotesk",system-ui,sans-serif;
     color:var(--text);
@@ -45,19 +45,14 @@
     letter-spacing:.22em;font-size:.72rem;color:var(--teal);
   }
 
-  /* ---------- NAV ---------- */
-  header.nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(7,33,46,.82);backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(255,255,255,.08);
-  }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.01em;font-size:1.02rem}
-  .brand .x{color:var(--teal);font-weight:500;font-size:.95rem}
-  .brand .hanse{color:var(--azure-bright);letter-spacing:.06em}
-  .nav-links{display:flex;align-items:center;gap:30px}
-  .nav-links a{color:#cfe0e6;font-size:.92rem;font-weight:500}
-  .nav-links a:hover{color:var(--teal)}
+  /* ---------- PAGE MENU ---------- */
+  .pagebar{position:sticky;top:60px;z-index:50;background:var(--ink)}
+  .pagebar>div{max-width:1400px;height:54px;margin:0 auto;padding:0 clamp(12px,2vw,28px);display:flex;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .pagebar a{color:#cfe0e6;font-size:.95rem;font-weight:500;padding:12px 0}
+  .pagebar a:hover,.pagebar a:active{color:var(--teal)}
+  .pagebar a.hanse{color:var(--teal);font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.06em}
+  .pagebar a.btn{margin-left:auto;color:#fff;font-size:.86rem;font-weight:700;padding:8px 18px}
+  .pagebar a.btn:hover,.pagebar a.btn:active{color:var(--ink);transform:none}
   .btn{
     font-family:"Archivo",sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.02em;
     padding:11px 20px;border-radius:999px;cursor:pointer;border:1px solid transparent;
@@ -70,7 +65,6 @@
   .btn-ghost:hover{border-color:var(--teal);color:var(--teal-soft)}
   .btn-dark{background:var(--ink);color:#fff}
   .btn-dark:hover{background:var(--sea-2);transform:translateY(-1px)}
-  .nav-toggle{display:none}
 
   /* ---------- HERO ---------- */
   .hero{
@@ -219,8 +213,6 @@
   .disclaimer{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem;line-height:1.7;color:#6f8891}
   .disclaimer strong{color:#a9c2cb}
 
-  /* brand logo (optional) */
-  .brand-logo{display:none;height:36px;width:auto}
 
   /* financing — Ulter by Valu */
   .finance{background:var(--pearl);padding:64px 0}
@@ -259,7 +251,8 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media(max-width:900px){
-    .nav-links{display:none}
+    .pagebar{position:static}
+    .pagebar a.btn{display:none}
     .feat-grid{grid-template-columns:1fr;gap:36px}
     .grid{grid-template-columns:repeat(2,1fr)}
     .why-grid{grid-template-columns:1fr}
@@ -291,21 +284,20 @@
 </head>
 <body>
 
-<!-- NAV -->
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a href="https://redsearegatta.com" class="brand" id="brandLink"><img id="brandLogo" class="brand-logo" alt="Red Sea Sails"><span id="brandText">Red&nbsp;Sea&nbsp;Sails <span class="x">×</span> <span class="hanse">HANSE</span></span></a>
-    <nav class="nav-links"><a href="https://redsearegatta.com">Home</a>
-      <a href="#featured">Hanse 461</a>
-      <a href="#fleet">The range</a>
-      <a href="#finance">Financing</a>
-      <a href="#why">Why us</a>
-      <a href="#events">Events</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<!-- MENU: the first row is the menu of redsearegatta.com and is loaded from there, the second row is this page -->
+<script src="https://www.redsearegatta.com/site-menu.js"></script>
+<nav class="pagebar" aria-label="Hanse">
+  <div>
+    <a href="#top" class="hanse">HANSE</a>
+    <a href="#featured">Hanse 461</a>
+    <a href="#fleet">The range</a>
+    <a href="#finance">Financing</a>
+    <a href="#why">Why us</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
     <a href="#contact" class="btn btn-teal">Request a quote</a>
   </div>
-</header>
+</nav>
 
 <!-- HERO -->
 <section class="hero" id="top" style="padding:0">
@@ -478,7 +470,7 @@
         <div class="contact-detail">
           <a href="mailto:sailingregatta@redseasails.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> sailingregatta@redseasails.com</a>
           <a href="https://redseasails.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg> redseasails.com ↗</a>
-          <a href="https://redsearegatta.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4l9 3-9 3"/><path d="M4 14h11l5 4H4"/></svg> redsearegatta.com ↗</a>
+          <a href="https://www.redsearegatta.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4l9 3-9 3"/><path d="M4 14h11l5 4H4"/></svg> redsearegatta.com ↗</a>
           <a href="https://instagram.com/redseasails" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @redseasails</a>
           <a href="https://hanseyachts.com/gb/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg> Full galleries on hanseyachts.com ↗</a>
         </div>
@@ -513,7 +505,7 @@
         <a href="#fleet">The range</a>
         <a href="#events">Events</a>
         <a href="https://redseasails.com" target="_blank" rel="noopener">RedSeaSails.com ↗</a>
-        <a href="https://redsearegatta.com" target="_blank" rel="noopener">RedSeaRegatta.com ↗</a>
+        <a href="https://www.redsearegatta.com" target="_blank" rel="noopener">RedSeaRegatta.com ↗</a>
         <a href="https://hanseyachts.com/gb/" target="_blank" rel="noopener">HanseYachts.com ↗</a>
         <a href="https://instagram.com/redseasails" target="_blank" rel="noopener">Instagram ↗</a>
         <a href="mailto:sailingregatta@redseasails.com">sailingregatta@redseasails.com</a>
@@ -698,8 +690,6 @@
 
   // Apply optional logos (set RSS_LOGO / ULTER_LOGO above)
   if (RSS_LOGO){
-    const bl=document.getElementById("brandLogo"); bl.src=RSS_LOGO; bl.style.display="block";
-    document.getElementById("brandText").style.display="none";
     document.getElementById("footBrand").innerHTML=`<img src="${RSS_LOGO}" alt="Red Sea Sails" style="height:40px;width:auto">`;
   }
   if (ULTER_LOGO){
